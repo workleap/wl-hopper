@@ -1,0 +1,3 @@
+# Variables for the commands Claude runs (node, pnpm, git), as KEY=value. Never a secret.
+# Claude Code itself never reads this file: its own settings (subagent depth, timeouts) go in the `env` block of .claude/settings.json.
+# Add one only when a cloud session fails without it: defaults that work locally work here too.
