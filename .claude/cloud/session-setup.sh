@@ -72,9 +72,9 @@ install_deps() {
 }
 
 load_env
-start=$SECONDS; install_node; echo "-- node: $((SECONDS - start)) s"
-start=$SECONDS; install_pnpm; echo "-- pnpm: $((SECONDS - start)) s"
-start=$SECONDS; install_deps; echo "-- deps+build: $((SECONDS - start)) s"
+install_node
+install_pnpm
+install_deps
 
 # Reaches Claude: the cloud-only rules.
 jq -Rs '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: .}}' <"$CLOUD/overrides.md" >&3
