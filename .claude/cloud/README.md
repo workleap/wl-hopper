@@ -18,6 +18,6 @@ Install it in `session-setup.sh` only if every session needs it before any work,
 
 ## Known gaps
 
-- The hook only runs in a session started on a branch that has these files. A cloud session started from the desktop app starts on `main`: start it from claude.ai/code and pick the branch, or switch branches and run `CLAUDE_CODE_REMOTE=true bash .claude/cloud/session-setup.sh` by hand, which leaves later commands on the image's Node 22.
+- The hook runs only at session start, `/clear` and compaction, from the branch the session started on. Checking out a branch with different setup mid-session doesn't rerun it: run `CLAUDE_CODE_REMOTE=true bash .claude/cloud/session-setup.sh` by hand, which leaves later commands on the image's Node 22 unless you add `/root/.local/node-v*/bin` to `PATH`.
 - The GitHub MCP has no tool to resolve a review thread: a session replies and leaves resolving to a person.
 - The Figma MCP server needs authentication, which a cloud session can't complete. The `hopper` MCP server works.
