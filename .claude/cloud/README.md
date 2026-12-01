@@ -1,6 +1,6 @@
 # Claude cloud sessions
 
-The `SessionStart` hook in `.claude/settings.json` runs `session-setup.sh` in cloud sessions only (`CLAUDE_CODE_REMOTE=true`); on a developer machine it exits at once. Use the **Workleap POC - Cloud (shared)** environment.
+The `SessionStart` hook in `.claude/settings.json` runs `session-setup.sh` in cloud sessions only (`CLAUDE_CODE_REMOTE=true`); on a developer machine it exits at once. Use the **Workleap POC - Cloud (shared)** environment. Which skills work there: [wl-hopper in the Claude cloud](https://claude.ai/artifact/CJEbewGpzbKesUthBFmVsx).
 
 | File               | Role                                                                                                                                                                                                                                                              |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
