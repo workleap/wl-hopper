@@ -50,7 +50,7 @@ jobs:
                 run: pnpm build:pkg
 
             -   name: Publish to Chromatic
-                uses: chromaui/action@86505fc3fa3b2ed5f39eda89f34f4051ea8ff0c8 # v18.14.6
+                uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
                 id: chromatic
                 with:
                     autoAcceptChanges: "main"
