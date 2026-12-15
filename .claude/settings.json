@@ -1,5 +1,20 @@
 {
+    "env": {
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "3"
+    },
     "hooks": {
+        "SessionStart": [
+            {
+                "matcher": "startup|resume|clear|compact",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] || exit 0; bash \"$CLAUDE_PROJECT_DIR/.claude/cloud/session-setup.sh\"",
+                        "timeout": 900
+                    }
+                ]
+            }
+        ],
         "PostToolUse": [
             {
                 "matcher": "Edit|Write",
