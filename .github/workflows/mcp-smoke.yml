@@ -1,0 +1,19 @@
+name: MCP smoke test (throwaway)
+
+on:
+    pull_request:
+
+jobs:
+    mcp-smoke:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - name: Probe the Hopper MCP endpoint
+              run: |
+                  set -x
+                  curl -sS -D - -o /tmp/init.json -X POST https://hopper.workleap.design/mcp \
+                    -H 'Content-Type: application/json' \
+                    -H 'Accept: application/json, text/event-stream' \
+                    -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"0"}}}'
+                  head -c 600 /tmp/init.json

@@ -58,7 +58,7 @@ jobs:
                   plugin_marketplaces: ${{ runner.temp }}/claude-plugins
                   plugins: "code-review@wl-hopper-ci"
                   prompt: |
-                      /code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }}
+                      Call the mcp__hopper__get_design_tokens tool once, then reply with one line: MCP OK or MCP FAILED and the error.
                   # --strict-mcp-config: load only the MCP servers of --mcp-config and the action's own, never the ones in .mcp.json.
                   claude_args: |
                       --strict-mcp-config
