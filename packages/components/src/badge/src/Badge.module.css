@@ -9,6 +9,7 @@
     padding-inline: var(--hop-space-inset-sm);
 
     border-radius: var(--hop-shape-pill);
+    border: 1px solid #ff0000;
 }
 
 .hop-Badge--primary {
